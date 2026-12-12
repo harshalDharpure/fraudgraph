@@ -16,7 +16,7 @@ Open http://127.0.0.1:8001 and select **Replay synthetic transactions**. Run `py
 
 ## What it does
 
-The replay contains four invented transfers. A transfer is flagged when its amount is at least 50,000 or it is the third transfer from an account within 60 seconds. Each case records the triggered rule. Duplicate transaction IDs are handled idempotently; reusing an ID with different data is rejected. Events must arrive in timestamp order, and state exists in memory only.
+The replay contains four invented transfers. A transfer is flagged when its amount is at least 50,000 or it is the third transfer from an account within 60 seconds. Each case records the triggered rule. Duplicate transaction IDs are handled idempotently; reusing an ID with different data is rejected. Events must arrive in timestamp order, and state exists in memory only. A separate stateless Vercel handler is prepared for the predefined replay but has not yet been verified in deployment.
 
 ```mermaid
 flowchart LR

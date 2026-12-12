@@ -5,6 +5,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from engine import Monitor, Transaction, demo_events
 from app import Handler
+from api.demo import handler as VercelHandler
 
 class MonitorTests(unittest.TestCase):
     def test_replay_and_evidence(self):
@@ -41,6 +42,22 @@ class MonitorTests(unittest.TestCase):
                 self.assertIn(b'FraudGraph', response.read())
             with urllib.request.urlopen(urllib.request.Request(url + '/api/demo', data=b'')) as response:
                 self.assertEqual(len(json.load(response)['cases']), 2)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join()
+
+    def test_serverless_replay_is_isolated(self):
+        server = ThreadingHTTPServer(('127.0.0.1', 0), VercelHandler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            url = f'http://127.0.0.1:{server.server_port}/api/demo'
+            for _ in range(2):
+                with urllib.request.urlopen(urllib.request.Request(url, data=b'')) as response:
+                    result = json.load(response)
+                    self.assertEqual(len(result['transactions']), 4)
+                    self.assertEqual(len(result['cases']), 2)
         finally:
             server.shutdown()
             server.server_close()
