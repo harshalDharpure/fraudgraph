@@ -2,7 +2,7 @@
 
 FraudGraph explores how an investigator might move from a transaction alert to the evidence behind it. This first local slice replays synthetic transfers, applies two transparent rules, groups flagged events into cases, and shows account relationships.
 
-> **Status: local research prototype.** The rules are illustrative; this is not a trained fraud model, a production AML system, or a live deployment. Do not use real customer data.
+> **Status: live research prototype.** Try the [FraudGraph demo](https://fraudgraph-rho.vercel.app/). The rules are illustrative; this is not a trained fraud model or a production AML system. Do not use real customer data.
 
 ## Try it
 
@@ -16,7 +16,7 @@ Open http://127.0.0.1:8001 and select **Replay synthetic transactions**. Run `py
 
 ## What it does
 
-The replay contains four invented transfers. A transfer is flagged when its amount is at least 50,000 or it is the third transfer from an account within 60 seconds. Each case records the triggered rule. Duplicate transaction IDs are handled idempotently; reusing an ID with different data is rejected. Events must arrive in timestamp order, and state exists in memory only. A separate stateless Vercel handler is prepared for the predefined replay but has not yet been verified in deployment.
+The replay contains four invented transfers. A transfer is flagged when its amount is at least 50,000 or it is the third transfer from an account within 60 seconds. Each case records the triggered rule. Duplicate transaction IDs are handled idempotently; reusing an ID with different data is rejected. Events must arrive in timestamp order, and state exists in memory only. The public Vercel function performs only the predefined stateless replay; its page and results were checked on 13 December 2026.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
 
 ## Limitations and next steps
 
-This prototype has no authentication, persistence, streaming broker, trained model, production security, or benchmark evidence. Replay resets its in-memory state. It binds to localhost and must not be exposed publicly. Next work includes durable event ingestion, an investigator workflow, a synthetic labelled dataset, evaluated models, access controls, and measured performance.
+This prototype has no authentication, persistence, streaming broker, trained model, production security, or benchmark evidence. Replay resets its in-memory state. The local server binds to localhost; the limited public function accepts no arbitrary transactions. Next work includes durable event ingestion, an investigator workflow, a synthetic labelled dataset, evaluated models, access controls, and measured performance.
 
 <!-- ecosystem-links:start -->
 ## Explore the ecosystem
