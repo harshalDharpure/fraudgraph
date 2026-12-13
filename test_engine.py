@@ -39,7 +39,7 @@ class MonitorTests(unittest.TestCase):
         try:
             url = f'http://127.0.0.1:{server.server_port}'
             with urllib.request.urlopen(url) as response:
-                self.assertIn(b'FraudGraph', response.read())
+                self.assertIn(b'FraudWatch AI', response.read())
             with urllib.request.urlopen(urllib.request.Request(url + '/api/demo', data=b'')) as response:
                 self.assertEqual(len(json.load(response)['cases']), 2)
         finally:
